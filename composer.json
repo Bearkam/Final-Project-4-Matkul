@@ -1,0 +1,6 @@
+{
+    "require": {
+        "midtrans/midtrans-php": "^2.5",
+        "phpmailer/phpmailer": "^7.5"
+    }
+}

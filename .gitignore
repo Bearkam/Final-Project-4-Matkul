@@ -1,0 +1,6 @@
+midtrans-config.php
+vendor/
+email-config.php
+email-dev.log
+desktop.ini
+email-error.log
