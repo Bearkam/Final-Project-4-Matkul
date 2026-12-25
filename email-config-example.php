@@ -16,7 +16,7 @@ const EMAIL_DARI     = 'emailanda';
 const EMAIL_NAMA     = 'namaemailyangingindipakai';
 
 // ----- Aturan OTP -----
-const OTP_RAHASIA       = 'bd3151ba66d6f84379c20332bd3050b8bfdff2ca1d0812c3bd33f06cb23860e5';   // contoh membuatnya: php -r "echo bin2hex(random_bytes(32));"
+const OTP_RAHASIA       = '32angkaacak';   // contoh membuatnya: php -r "echo bin2hex(random_bytes(32));"
 const OTP_MENIT         = 10;   // masa berlaku kode
 const OTP_MAKS_SALAH    = 5;    // salah memasukkan kode lebih dari ini = kode hangus
 const OTP_JEDA_DETIK    = 60;   // jarak minimal antar permintaan kode

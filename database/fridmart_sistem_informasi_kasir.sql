@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 24, 2026 at 12:01 AM
+-- Generation Time: Dec 25, 2026 at 04:34 PM
 -- Server version: 10.11.14-MariaDB-0ubuntu0.24.04.1
 -- PHP Version: 8.3.6
 
@@ -67,12 +67,8 @@ INSERT INTO `detailpesanan` (`iddetailpesanan`, `idpesanan`, `idproduk`, `qty`) 
 (26, 13, 5, 1),
 (27, 14, 3, 1),
 (28, 15, 5, 1),
-(29, 16, 1, 1),
-(30, 16, 5, 1),
 (31, 15, 1, 2),
-(32, 15, 1, 2),
-(33, 31, 5, 7),
-(34, 31, 12, 1);
+(32, 15, 1, 2);
 
 -- --------------------------------------------------------
 
@@ -147,17 +143,6 @@ CREATE TABLE `otp_email` (
   `dibuat` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `otp_email`
---
-
-INSERT INTO `otp_email` (`id`, `idpengguna`, `tujuan`, `kode_hash`, `kedaluwarsa`, `percobaan`, `dipakai`, `dibuat`) VALUES
-(13, 29, 'verifikasi', 'ffc41438e4fa83b28979c0cc8339c5b3d6f28fb84c71e788b04993790a43cc99', '2026-12-22 17:52:50', 0, 1, '2026-12-22 17:42:50'),
-(14, 29, 'verifikasi', '7ccf4f10b86c975c994c2ca01bdfd88d637d8c4fc7c5d818bc77214b72e1a54d', '2026-12-22 17:55:40', 0, 1, '2026-12-22 17:45:40'),
-(15, 29, 'verifikasi', '06a80ebe148aae46807cb4fb2a33f8f9ea424c076bb9f1313a2f73d3f04cb73c', '2026-12-22 17:57:25', 0, 1, '2026-12-22 17:47:25'),
-(16, 30, 'verifikasi', 'dba087fc6fd6dc0ac0bc7f9ab25ee216a7682cc9f6849969dccc5bb24b31fb5c', '2026-12-23 10:14:46', 0, 1, '2026-12-23 10:04:46'),
-(20, 34, 'verifikasi', '6ffb061a1ccd0f9ba30336ad2bde259734f70829541c98b593ca057545301b63', '2026-12-23 12:21:26', 0, 1, '2026-12-23 12:11:26');
-
 -- --------------------------------------------------------
 
 --
@@ -186,10 +171,7 @@ INSERT INTO `pelanggan` (`idpelanggan`, `namapelanggan`, `notelp`, `email`, `ala
 (19, 'Muhammad Farhan', '0878-3219-5647', 'muhammad.farhan@example.com', NULL),
 (20, 'Nadia Permata', '0822-7461-8395', 'nadiapermata@example.com', NULL),
 (21, 'Rina Oktaviani', '0851-6392-4178', 'rina.oktaviani@example.com', NULL),
-(22, 'DImas Saputra', '0819-2753-8461', 'dimas.saputra@example.com', NULL),
-(28, 'ltestingdhika', '085781734817', 'lagreign53@gmail.com', NULL),
-(29, 'Muhammad Ilham Rifa\'i', '082111677383', 'ilhamrifai505@gmail.com', 'jl. Teluk Jambe, Kab. Karawang'),
-(33, 'Dhika Maulana', '08123456789', 'if25.dhikamaulana@mhs.ubpkarawang.ac.id', 'Perum Ekamas Permai Blok BN No. 11');
+(22, 'DImas Saputra', '0819-2753-8461', 'dimas.saputra@example.com', NULL);
 
 -- --------------------------------------------------------
 
@@ -222,7 +204,6 @@ INSERT INTO `pembayaran` (`idpembayaran`, `idpesanan`, `metode_pembayaran`, `tot
 (6, 9, 'E-Wallet', 42500.00, 42500.00, 0.00, '2026-12-18 15:20:00', 'Lunas', 7),
 (7, 14, 'Midtrans - credit_card', 11000.00, 11000.00, 0.00, '2026-12-19 20:48:58', 'Lunas', NULL),
 (9, 7, 'Tunai', 165000.00, 200000.00, 35000.00, '2026-12-23 08:21:39', 'Lunas', 7),
-(10, 31, 'Midtrans - credit_card', 82000.00, 82000.00, 0.00, '2026-12-23 12:33:05', 'Lunas', NULL),
 (12, 6, 'Tunai', 107500.00, 200000.00, 92500.00, '2026-12-23 12:52:01', 'Lunas', 7),
 (13, 12, 'Tunai', 17000.00, 20000.00, 3000.00, '2026-12-23 13:00:37', 'Lunas', 7),
 (14, 13, 'Tunai', 3500.00, 5000.00, 1500.00, '2026-12-23 14:27:20', 'Lunas', 7);
@@ -260,10 +241,7 @@ INSERT INTO `pengguna` (`id`, `username`, `password`, `role`, `idpelanggan`, `em
 (20, 'muhammadfarhan', '$2y$10$4Wqk1vuObEO0cF/dQjNPIek00OooQEEgrG1KhYAB55qCw4HPcsoa6', 'pelanggan', 19, '2026-12-22 17:13:25'),
 (21, 'nadiapermata', '$2y$10$p.sHpS9BPtCuvrC79eOvsugD7CaUadcTToTuCtzLDiqSUUPiH2hlO', 'pelanggan', 20, '2026-12-22 17:13:25'),
 (22, 'rinaoktaviani', '$2y$10$jEWJ4xM.xr7AdH5nGtO67eqOKJnEWN/Wl7sh2bZylqTrB37/a.A8i', 'pelanggan', 21, '2026-12-22 17:13:25'),
-(23, 'dimassaputra', '$2y$10$JJYm5zpEjp9LOgY8Xz0XQ.xUQD1yxjqsxL8PoDJPLbGS/ZMIj8GXy', 'pelanggan', 22, '2026-12-22 17:13:25'),
-(29, 'lagreign53', '$2y$10$0ienN1yfdnGVHKxy8z3JFuZrNYfqUM5.BDoLp2DG9/yvGjDU4ZfWq', 'pelanggan', 28, '2026-12-22 17:49:29'),
-(30, 'h4mz', '$2y$10$r5QANJVSwP6em3naauYdie8mju/Zh./eCJrDnRnIoTIaxbwFg1YkC', 'pelanggan', 29, '2026-12-23 10:05:29'),
-(34, 'dhika22123', '$2y$10$IMFlV7PDqE13J21nqy0Qauzy4po4nHdNXaRP5sNgt/a/C3SDjpPwC', 'pelanggan', 33, '2026-12-23 12:12:30');
+(23, 'dimassaputra', '$2y$10$JJYm5zpEjp9LOgY8Xz0XQ.xUQD1yxjqsxL8PoDJPLbGS/ZMIj8GXy', 'pelanggan', 22, '2026-12-22 17:13:25');
 
 -- --------------------------------------------------------
 
@@ -299,9 +277,7 @@ INSERT INTO `pesanan` (`idpesanan`, `idpelanggan`, `tanggal`, `alamat_kirim`, `m
 (12, 14, '2026-12-19 13:01:57', 'test', 'E-Wallet', NULL, NULL, 0),
 (13, 14, '2026-12-19 13:35:24', 'Perum Ekamas Permai', 'Transfer Bank', NULL, NULL, 0),
 (14, 14, '2026-12-19 13:43:39', 'perum ekamas permai', 'E-Wallet', 'INV-00014-1797687819', 'b208b3fe-a6af-4981-8b4f-758dd724ccde', 0),
-(15, 14, '2026-12-23 03:09:59', 'Perum Ekamas Permai', 'E-Wallet', 'INV-00015-1797995399', '7841488d-6620-4fc7-9420-3ac9b4f1fd88', 0),
-(16, 29, '2026-12-23 03:10:19', 'jl. Teluk Jambe, Kab. Karawang', 'E-Wallet', 'INV-00016-1797995419', '93dcc7a4-ee5d-48ff-b4c7-4ab13e33c5d9', 0),
-(31, 33, '2026-12-23 05:22:50', 'Perum Ekamas Permai', 'E-Wallet', 'INV-00031-1798003370', '7278b629-3278-465a-925d-465a4bb7f4a2', 0);
+(15, 14, '2026-12-23 03:09:59', 'Perum Ekamas Permai', 'E-Wallet', 'INV-00015-1797995399', '7841488d-6620-4fc7-9420-3ac9b4f1fd88', 0);
 
 -- --------------------------------------------------------
 
@@ -323,11 +299,11 @@ CREATE TABLE `produk` (
 --
 
 INSERT INTO `produk` (`idproduk`, `namaproduk`, `harga`, `stok`, `idkategori`, `gambar`) VALUES
-(1, 'Indomie Goreng', 3500, 159, 4, 'd21413a133dc25ec.jpg'),
+(1, 'Indomie Goreng', 3500, 160, 4, 'd21413a133dc25ec.jpg'),
 (2, 'Indomie Soto', 3500, 75, 4, '5e15f9d7ea6111df.jpg'),
 (3, 'Chitato Sapi Panggang 68 g', 11000, 39, 4, '4b6b7045d5ddf5ed.jpg'),
 (4, 'Teh Botol 450 ml', 5500, 62, 5, '3c9155de9c79b80e.jpg'),
-(5, 'Air Mineral 600 ml', 3500, 68, 5, '6ad0d775f5381851.jpg'),
+(5, 'Air Mineral 600 ml', 3500, 69, 5, '6ad0d775f5381851.jpg'),
 (6, 'Kopi Instan Sachet', 2000, 120, 5, '3a6a0aaa14f331ea.jpg'),
 (7, 'Sabun Mandi Lifebuoy 85 g', 4500, 54, 6, 'cc8fb6c9267e31ff.jpg'),
 (8, 'Sabun Cuci Piring Sunlight 800 ml', 17500, 33, 6, 'dabaee92afa0bbc0.jpg'),
